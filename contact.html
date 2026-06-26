@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Book | Food Lounge</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .page-header {
+            padding: 150px 0 80px;
+            text-align: center;
+            background-color: var(--clr-bg-light);
+        }
+        .page-title {
+            font-size: var(--fs-4xl);
+            margin-bottom: 1rem;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--clr-dark);
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--clr-light-gray);
+            border-radius: var(--radius-sm);
+            font-family: var(--ff-body);
+            transition: border-color var(--transition-fast);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--clr-primary);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .error-message {
+            color: var(--clr-primary);
+            font-size: var(--fs-xs);
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .success-message {
+            display: none;
+            padding: 1rem;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1.5rem;
+        }
+        .contact-info-box {
+            background-color: var(--clr-darker);
+            color: var(--clr-white);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg></div>
+                <div class="logo-text"><h1>FOOD LOUNGE</h1><span>RESTAURANT</span></div>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <div class="drawer-top mobile-only">
+                    <button class="nav-close" id="nav-close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+                    <div class="drawer-logo">
+                        <div class="logo-icon" style="background: white; color: var(--clr-primary)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg></div>
+                        <div class="logo-text"><h1 style="color: white; font-size: 1rem;">FOOD LOUNGE</h1><span style="color: rgba(255,255,255,0.7)">RESTAURANT</span></div>
+                    </div>
+                </div>
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link"><svg class="mobile-only" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg> Home</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link"><svg class="mobile-only" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg> About</a></li>
+                    <li class="nav-item"><a href="index.html#service" class="nav-link"><svg class="mobile-only" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> Service</a></li>
+                    <li class="nav-item"><a href="menu.html" class="nav-link"><svg class="mobile-only" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg> Menu</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link active"><svg class="mobile-only" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> Contact</a></li>
+                </ul>
+                <div class="drawer-bottom mobile-only">
+                    <a href="contact.html" class="btn btn-white w-100" style="background: white; color: var(--clr-primary); margin: 2rem 0;">ENQUIRY<span class="hide-mobile"> NOW</span></a>
+                    <div style="margin-top: 2rem;">
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.8rem; margin-bottom: 0.5rem;">Call Us Now</p>
+                        <p style="color: white; font-weight: bold;">+91 98765 43210</p>
+                    </div>
+                </div>
+            </nav>
+            <div class="nav-actions">
+                <button class="nav-toggle" id="nav-toggle"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+            </div>
+        </div>
+    </header>
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <span class="subtitle">GET IN TOUCH</span>
+                <h1 class="page-title">Contact & Book Table</h1>
+            </div>
+        </section>
+
+        <section class="section-padding" id="book">
+            <div class="container contact-grid">
+                
+                <div class="booking-form-wrapper reveal">
+                    <h2>Book A Table</h2>
+                    <p style="margin-bottom: 2rem;">Reserve your table online and avoid waiting.</p>
+                    
+                    <div id="booking-success" class="success-message">Your table has been successfully booked! We will contact you shortly to confirm.</div>
+                    
+                    <form id="booking-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" id="b-name" class="form-control" required>
+                            <div class="error-message" id="err-b-name">Please enter your name.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" id="b-phone" class="form-control" required>
+                            <div class="error-message" id="err-b-phone">Please enter a valid phone number.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="b-email" class="form-control" required>
+                            <div class="error-message" id="err-b-email">Please enter a valid email.</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="form-group">
+                                <label class="form-label">Date</label>
+                                <input type="date" id="b-date" class="form-control" required>
+                                <div class="error-message" id="err-b-date">Please select a date.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Time</label>
+                                <input type="time" id="b-time" class="form-control" required>
+                                <div class="error-message" id="err-b-time">Please select a time.</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Guests</label>
+                            <input type="number" id="b-guests" class="form-control" min="1" max="20" required>
+                            <div class="error-message" id="err-b-guests">Please enter number of guests.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Special Request (Optional)</label>
+                            <textarea id="b-request" class="form-control"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">BOOK NOW</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-box reveal delay-1">
+                    <h2 style="color: white; margin-bottom: 2rem;">Contact Info</h2>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.5rem;">Address</h4>
+                            <p style="color: var(--clr-light-gray)">123 Restaurant Street,<br>Food City, FC 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.5rem;">Phone</h4>
+                            <p style="color: var(--clr-light-gray)">+91 98765 43210<br>+91 98765 43211</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-info-item">
+                        <div class="icon">✉️</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.5rem;">Email</h4>
+                            <p style="color: var(--clr-light-gray)">info@foodlounge.com<br>support@foodlounge.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="icon">🕒</div>
+                        <div>
+                            <h4 style="color: white; margin-bottom: 0.5rem;">Opening Hours</h4>
+                            <p style="color: var(--clr-light-gray)">Mon - Fri: 10:00 AM - 11:00 PM<br>Sat - Sun: 09:00 AM - 12:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Food Lounge. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="bottom-nav">
+        <ul class="bottom-nav-list">
+            <li><a href="index.html" class="bottom-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Home</a></li>
+            <li><a href="menu.html" class="bottom-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>Menu</a></li>
+            <li><a href="contact.html#book" class="bottom-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Booking</a></li>
+            <li><a href="about.html" class="bottom-nav-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>About</a></li>
+            <li><a href="contact.html" class="bottom-nav-link active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Contact</a></li>
+        </ul>
+    </nav>
+
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>
